@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+lib
+*.md
+.git
+.gitignore
+k8s
+.cursor
+.vscode
+

@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: temporal-worker-monitor
+  namespace: temporal-workflows
+  labels:
+    app: temporal-worker
+    prometheus: kube-prometheus
+spec:
+  selector:
+    matchLabels:
+      app: temporal-worker
+  endpoints:
+    - port: metrics
+      interval: 30s
+      path: /metrics
